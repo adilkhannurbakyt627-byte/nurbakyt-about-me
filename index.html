@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101616">
+  <meta name="description" content="Meet Nurbakyt Adilkhan: a student, athlete, and future civil engineer.">
+  <title>About Me — Nurbakyt Adilkhan</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #101616;
+      --paper: #f0efe8;
+      --muted: #a4aaa2;
+      --lime: #d3f36b;
+      --orange: #ff7654;
+      --line: rgba(240, 239, 232, .16);
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% 44%, rgba(52, 70, 61, .25), transparent 62%),
+        var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+    }
+
+    button { font: inherit; }
+
+    .site-shell {
+      width: min(100% - 48px, 1440px);
+      min-height: 100vh;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar, .bottombar {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .topbar { border-bottom: 1px solid var(--line); }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      background: var(--lime);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 17px;
+      letter-spacing: 0;
+    }
+
+    .top-note, .slide-count, .eyebrow, .tag, .footer-note {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .top-note { color: var(--muted); }
+
+    main {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding-block: 22px;
+    }
+
+    .deck {
+      position: relative;
+      width: min(100%, calc((100vh - 184px) * 16 / 9));
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #19211e;
+      border: 1px solid rgba(240, 239, 232, .12);
+      border-radius: 5px;
+      box-shadow: 0 30px 100px rgba(0, 0, 0, .35);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      padding: clamp(24px, 5.2vw, 82px);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(24px);
+      transition: opacity .35s ease, transform .35s ease, visibility .35s;
+      background:
+        radial-gradient(ellipse at 80% 10%, rgba(211, 243, 107, .07), transparent 40%),
+        #19211e;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0);
+    }
+
+    .slide::after {
+      position: absolute;
+      right: 4.3%;
+      bottom: 3%;
+      color: rgba(240, 239, 232, .045);
+      font-family: var(--serif);
+      font-size: clamp(100px, 19vw, 270px);
+      line-height: .8;
+      pointer-events: none;
+      content: attr(data-number);
+    }
+
+    .eyebrow { color: var(--lime); margin: 0 0 20px; }
+
+    h1, h2, p { margin-top: 0; }
+
+    h1, h2 {
+      margin-bottom: 20px;
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: -.045em;
+      line-height: .98;
+    }
+
+    h1 { font-size: clamp(42px, 7.3vw, 104px); }
+    h2 { font-size: clamp(38px, 6vw, 76px); }
+    h1 span { color: var(--lime); font-style: italic; }
+    .lede {
+      max-width: 470px;
+      margin-bottom: 0;
+      color: #c4c8bf;
+      font-size: clamp(14px, 1.5vw, 19px);
+      line-height: 1.7;
+    }
+
+    .intro {
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 5%;
+      padding-right: clamp(24px, 4vw, 60px);
+    }
+
+    .intro-copy { position: relative; z-index: 1; }
+    .intro h1 { max-width: 650px; }
+
+    .profile-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 25px;
+    }
+
+    .tag {
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      color: #d9ddd4;
+      font-size: 9px;
+      letter-spacing: .1em;
+    }
+
+    .photo-stack {
+      position: relative;
+      justify-self: end;
+      width: min(100%, 400px);
+      height: 84%;
+      min-height: 210px;
+    }
+
+    .photo {
+      position: absolute;
+      overflow: hidden;
+      background: #303a35;
+      border: 5px solid #19211e;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, .3);
+    }
+
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-main {
+      inset: 0 12% 9% 9%;
+      transform: rotate(2deg);
+    }
+    .photo-main img { object-position: center 38%; }
+    .photo-second {
+      right: 0;
+      bottom: 0;
+      width: 43%;
+      height: 40%;
+      transform: rotate(-5deg);
+    }
+    .photo-second img { object-position: 45% center; }
+    .photo-label {
+      position: absolute;
+      right: 1%;
+      top: 4%;
+      color: var(--lime);
+      font-family: var(--serif);
+      font-size: clamp(24px, 3vw, 40px);
+      font-style: italic;
+      transform: rotate(8deg);
+    }
+
+    .value-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .value-card {
+      min-height: 145px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: rgba(240, 239, 232, .025);
+    }
+
+    .value-card .index { color: var(--lime); font-size: 11px; }
+    .value-card strong {
+      max-width: 150px;
+      font-family: var(--serif);
+      font-size: clamp(18px, 2vw, 27px);
+      font-weight: 400;
+      line-height: 1.05;
+    }
+
+    .split-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .split-heading .lede { max-width: 270px; margin-bottom: 24px; }
+
+    .interest-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .interest-card {
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(16px, 2.4vw, 30px);
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .interest-card:nth-child(2) { background: var(--orange); }
+    .interest-card:nth-child(3) { background: #e7e5d7; }
+    .interest-card:nth-child(n+4) {
+      min-height: 122px;
+      background: rgba(240, 239, 232, .055);
+      color: var(--paper);
+      border: 1px solid var(--line);
+    }
+
+    .interest-card .symbol {
+      align-self: flex-end;
+      font-family: var(--serif);
+      font-size: 34px;
+      font-style: italic;
+      opacity: .7;
+    }
+
+    .interest-card strong {
+      font-family: var(--serif);
+      font-size: clamp(22px, 3vw, 38px);
+      font-weight: 400;
+    }
+
+    .interest-card:nth-child(n+4) strong { font-size: clamp(19px, 2.3vw, 28px); }
+
+    .subject-list {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 46px;
+      margin-top: 8px;
+    }
+
+    .subject {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      padding: 17px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .subject .index { color: var(--lime); font-size: 11px; }
+    .subject strong {
+      font-family: var(--serif);
+      font-size: clamp(23px, 3.2vw, 42px);
+      font-weight: 400;
+    }
+
+    .achievement-layout {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: .75fr 1.25fr;
+      align-items: center;
+      gap: 8%;
+    }
+
+    .achievement-stamp {
+      width: min(100%, 260px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      justify-self: center;
+      border: 1px solid rgba(211, 243, 107, .5);
+      border-radius: 50%;
+      color: var(--lime);
+      font-family: var(--serif);
+      font-size: clamp(56px, 8vw, 100px);
+      font-style: italic;
+      transform: rotate(-9deg);
+    }
+
+    .achievement-list { margin: 0; padding: 0; list-style: none; }
+    .achievement-list li {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      color: #d7dad1;
+      font-size: clamp(13px, 1.35vw, 17px);
+      line-height: 1.45;
+    }
+
+    .achievement-list .year { color: var(--lime); font-size: 11px; font-weight: 700; }
+
+    .dream {
+      background:
+        linear-gradient(110deg, rgba(16, 22, 22, .1), rgba(16, 22, 22, .75)),
+        radial-gradient(ellipse at 90% 60%, rgba(255, 118, 84, .16), transparent 46%),
+        #19211e;
+    }
+
+    .dream-title { max-width: 850px; }
+    .dream-title span { color: var(--orange); font-style: italic; }
+    .languages {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .language {
+      padding: 15px 17px;
+      border-top: 1px solid var(--line);
+    }
+
+    .language strong {
+      display: block;
+      margin-bottom: 6px;
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.2vw, 29px);
+      font-weight: 400;
+    }
+
+    .language span { color: var(--muted); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+
+    .bottombar { min-height: 70px; border-top: 1px solid var(--line); }
+    .slide-count { min-width: 58px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .slide-count strong { color: var(--paper); }
+
+    .progress-track {
+      flex: 1;
+      max-width: 300px;
+      height: 2px;
+      overflow: hidden;
+      background: rgba(240, 239, 232, .15);
+    }
+
+    .progress-fill {
+      width: 16.666%;
+      height: 100%;
+      background: var(--lime);
+      transition: width .3s ease;
+    }
+
+    .controls { display: flex; gap: 8px; }
+    .control {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--paper);
+      cursor: pointer;
+      transition: color .2s, background .2s, border-color .2s;
+    }
+
+    .control:hover, .control:focus-visible {
+      border-color: var(--lime);
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    .control:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+    .footer-note { color: var(--muted); font-size: 9px; }
+
+    @media (max-width: 700px) {
+      .site-shell { width: min(100% - 28px, 560px); }
+      .topbar { min-height: 58px; }
+      .top-note { font-size: 9px; }
+      main { padding-block: 14px; }
+      .deck { width: 100%; aspect-ratio: auto; min-height: 570px; }
+      .slide { padding: 27px; }
+      .slide::after { font-size: 140px; }
+      .intro { grid-template-columns: 1fr; align-content: start; gap: 20px; padding-right: 27px; }
+      .intro-copy { padding-top: 7px; }
+      .intro h1 { font-size: clamp(42px, 13vw, 68px); }
+      .photo-stack { justify-self: center; width: min(78%, 280px); height: 245px; min-height: 0; }
+      .value-grid { grid-template-columns: 1fr 1fr; margin-top: 12px; }
+      .value-card { min-height: 100px; padding: 12px; }
+      .value-card strong { font-size: 20px; }
+      .split-heading { display: block; }
+      .split-heading .lede { margin: -8px 0 8px; }
+      .interest-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .interest-card, .interest-card:nth-child(n+4) { min-height: 105px; padding: 13px; }
+      .interest-card strong, .interest-card:nth-child(n+4) strong { font-size: 21px; }
+      .interest-card .symbol { font-size: 22px; }
+      .subject-list { gap: 0 20px; }
+      .subject { gap: 9px; padding: 14px 0; }
+      .subject strong { font-size: 24px; }
+      .achievement-layout { grid-template-columns: 1fr; gap: 20px; }
+      .achievement-stamp { width: 105px; font-size: 44px; }
+      .achievement-list li { padding: 10px 0; }
+      .languages { gap: 5px; }
+      .language { padding: 12px 9px; }
+      .language strong { font-size: 20px; }
+      .language span { font-size: 9px; }
+      .bottombar { min-height: 60px; gap: 12px; }
+      .footer-note { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Nurbakyt Adilkhan, start">
+        <span class="brand-mark">N</span>
+        <span>Nurbakyt Adilkhan</span>
+      </a>
+      <span class="top-note">A little about me <span aria-hidden="true">·</span> Student portfolio</span>
+    </header>
+
+    <main>
+      <div class="deck" aria-label="About me presentation">
+        <section class="slide intro is-active" data-number="01" aria-hidden="false">
+          <div class="intro-copy">
+            <p class="eyebrow">01 / About me</p>
+            <h1>Nurbakyt<br><span>Adilkhan</span></h1>
+            <p class="lede">I’m a 15-year-old student from Kazakhstan, currently studying in Grade 10 at Kokshetau BIL.</p>
+            <div class="profile-facts">
+              <span class="tag">Born in 2011</span>
+              <span class="tag">Zhambyl Region</span>
+              <span class="tag">Kokshetau BIL</span>
+            </div>
+          </div>
+          <div class="photo-stack" aria-label="Photos of Nurbakyt">
+            <div class="photo photo-main"><img src="nurbakyt-portrait.png" alt="Nurbakyt smiling for a portrait at school"></div>
+            <div class="photo photo-second"><img src="nurbakyt-school.png" alt="Nurbakyt at a school activity"></div>
+            <span class="photo-label">That’s me!</span>
+          </div>
+        </section>
+
+        <section class="slide" data-number="02" aria-hidden="true">
+          <p class="eyebrow">02 / What matters to me</p>
+          <h2>My values</h2>
+          <p class="lede">The qualities I try to bring to every team, challenge, and friendship.</p>
+          <div class="value-grid">
+            <div class="value-card"><span class="index">01</span><strong>Responsible</strong></div>
+            <div class="value-card"><span class="index">02</span><strong>Trustworthy</strong></div>
+            <div class="value-card"><span class="index">03</span><strong>Athletic</strong></div>
+            <div class="value-card"><span class="index">04</span><strong>Easy to connect with</strong></div>
+          </div>
+        </section>
+
+        <section class="slide" data-number="03" aria-hidden="true">
+          <div class="split-heading">
+            <div>
+              <p class="eyebrow">03 / Off the page</p>
+              <h2>What I enjoy</h2>
+            </div>
+            <p class="lede">I like staying active, exploring stories, and trying new things.</p>
+          </div>
+          <div class="interest-grid">
+            <div class="interest-card"><span class="symbol">01</span><strong>Football</strong></div>
+            <div class="interest-card"><span class="symbol">02</span><strong>Basketball</strong></div>
+            <div class="interest-card"><span class="symbol">03</span><strong>Volleyball</strong></div>
+            <div class="interest-card"><span class="symbol">04</span><strong>Reading books</strong></div>
+            <div class="interest-card"><span class="symbol">05</span><strong>Adventure movies</strong></div>
+          </div>
+        </section>
+
+        <section class="slide" data-number="04" aria-hidden="true">
+          <p class="eyebrow">04 / Curiosity in class</p>
+          <h2>Favorite subjects</h2>
+          <div class="subject-list">
+            <div class="subject"><span class="index">01</span><strong>Mathematics</strong></div>
+            <div class="subject"><span class="index">02</span><strong>Physics</strong></div>
+            <div class="subject"><span class="index">03</span><strong>Geography</strong></div>
+            <div class="subject"><span class="index">04</span><strong>Literature</strong></div>
+          </div>
+          <p class="lede" style="margin-top:24px">I enjoy solving problems, understanding the world, and discovering new ideas through books.</p>
+        </section>
+
+        <section class="slide" data-number="05" aria-hidden="true">
+          <p class="eyebrow">05 / Hard work pays off</p>
+          <div class="achievement-layout">
+            <div>
+              <h2>My<br>achievements</h2>
+              <p class="lede">Proud moments from the classroom, the field, and beyond.</p>
+              <div class="achievement-stamp" aria-hidden="true">★</div>
+            </div>
+            <ul class="achievement-list">
+              <li><span class="year">GRADE 7</span><span>3rd place — KBO Geography Olympiad final</span></li>
+              <li><span class="year">GRADE 8</span><span>3rd place — KBO Geography Olympiad final</span></li>
+              <li><span class="year">FOOTBALL</span><span>Champion of the Zhambyl Region</span></li>
+              <li><span class="year">GRADES 1–6</span><span>Placed 1st–6th in many Olympiads</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="slide dream" data-number="06" aria-hidden="true">
+          <p class="eyebrow">06 / Looking ahead</p>
+          <h2 class="dream-title">Building a future<br>as a <span>civil engineer.</span></h2>
+          <p class="lede">I dream of designing and building things that make a difference.</p>
+          <div class="languages" aria-label="Languages">
+            <div class="language"><strong>English</strong><span>B2</span></div>
+            <div class="language"><strong>Kazakh</strong><span>Fluent</span></div>
+            <div class="language"><strong>Turkish</strong><span>Also speak</span></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="bottombar">
+      <span class="slide-count" aria-live="polite"><strong id="current-slide">01</strong> / 06</span>
+      <div class="progress-track" role="progressbar" aria-label="Presentation progress" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+        <div class="progress-fill"></div>
+      </div>
+      <span class="footer-note">Use arrow keys to explore</span>
+      <div class="controls">
+        <button class="control" id="previous" type="button" aria-label="Previous slide" title="Previous slide">←</button>
+        <button class="control" id="next" type="button" aria-label="Next slide" title="Next slide">→</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const currentLabel = document.getElementById("current-slide");
+      const progress = document.querySelector(".progress-track");
+      const fill = document.querySelector(".progress-fill");
+      let activeIndex = 0;
+
+      function showSlide(index) {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === activeIndex;
+          slide.classList.toggle("is-active", active);
+          slide.setAttribute("aria-hidden", String(!active));
+        });
+        currentLabel.textContent = String(activeIndex + 1).padStart(2, "0");
+        progress.setAttribute("aria-valuenow", String(activeIndex + 1));
+        fill.style.width = `${((activeIndex + 1) / slides.length) * 100}%`;
+      }
+
+      document.getElementById("previous").addEventListener("click", () => showSlide(activeIndex - 1));
+      document.getElementById("next").addEventListener("click", () => showSlide(activeIndex + 1));
+      document.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key === "ArrowRight" || event.key === "PageDown") showSlide(activeIndex + 1);
+        if (event.key === "ArrowLeft" || event.key === "PageUp") showSlide(activeIndex - 1);
+        if (event.key === "Home") showSlide(0);
+        if (event.key === "End") showSlide(slides.length - 1);
+      });
+    })();
+  </script>
+</body>
+</html>
